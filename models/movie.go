@@ -1,9 +1,14 @@
 package models
 
 type Movie struct {
-	ID          uint   `json:"id" gorm:"primaryKey"`
-	Title       string `json:"title"`
-	ReleaseYear int    `json:"release_year"`
-	Genre       string `json:"genre"`
-	Description string `json:"description"`
+	ID               int `gorm:"primaryKey"`
+	Title            string
+	Overview         string
+	ReleaseDate      string
+	Runtime          float64
+	Budget           float64
+	Revenue          float64
+	VoteAverage      float64
+	VoteCount        int
+	OriginalLanguage string
 }

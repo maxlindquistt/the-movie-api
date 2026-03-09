@@ -15,4 +15,7 @@ func SetupRouter(r *gin.Engine) {
 
 	r.GET("/credits", controllers.GetCredits)
 	r.GET("/credits/:id", controllers.GetCreditsByMovieID)
+
+	r.GET("/ratings", controllers.GetRatings)
+	r.GET("/ratings/:id", controllers.GetRatingByID)
 }

@@ -1,8 +1,16 @@
 package main
 
-import "github.com/gin-gonic/gin"
+import (
+	"api-assignment/config"
+	"api-assignment/models"
+
+	"github.com/gin-gonic/gin"
+)
 
 func main() {
+
+	config.ConnectDatabase()
+	config.DB.AutoMigrate(&models.Movie{})
 
 	r := gin.Default()
 

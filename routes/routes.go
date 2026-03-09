@@ -12,4 +12,7 @@ func SetupRouter(r *gin.Engine) {
 	r.POST("/movies", controllers.CreateMovie)
 	r.PUT("/movies/:id", controllers.UpdateMovie)
 	r.DELETE("/movies/:id", controllers.DeleteMovie)
+
+	r.GET("/credits", controllers.GetCredits)
+	r.GET("/credits/:id", controllers.GetCreditsByMovieID)
 }

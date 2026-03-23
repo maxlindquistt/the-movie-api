@@ -3,11 +3,13 @@ package controllers
 import (
 	"net/http"
 	"strconv"
+	"strings"
 
 	"api-assignment/config"
 	"api-assignment/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 func GetMovies(c *gin.Context) {
@@ -22,8 +24,45 @@ func GetMovies(c *gin.Context) {
 	query := db.Limit(limit).Offset(offset)
 
 	// Filtering
-	if title := c.Query("title"); title != "" {
-		query = query.Where("title ILIKE ?", "%"+title+"%")
+	type FilterRule struct {
+		Apply func(*gorm.DB, string) *gorm.DB
+	}
+
+	var filterRules = map[string]FilterRule{
+		"title": {
+			Apply: func(db *gorm.DB, v string) *gorm.DB {
+				return db.Where("title ILIKE ?", "%"+v+"%")
+			},
+		},
+		"genre": {
+			Apply: func(db *gorm.DB, v string) *gorm.DB {
+				v = strings.ToLower(strings.TrimSpace(v))
+				return db.Where(
+					"LOWER(genres) LIKE ? OR LOWER(genres) LIKE ?",
+					"%\"name\": \""+v+"\"%",
+					"%'name': '"+v+"'%",
+				)
+			},
+		},
+		"language": {
+			Apply: func(db *gorm.DB, v string) *gorm.DB {
+				return db.Where("original_language = ?", v)
+			},
+		},
+		"release_year": {
+			Apply: func(db *gorm.DB, v string) *gorm.DB {
+				return db.Where("release_date LIKE ?", v+"%")
+			},
+		},
+	}
+
+	for key, values := range c.Request.URL.Query() {
+		if len(values) == 0 || values[0] == "" {
+			continue
+		}
+		if rule, ok := filterRules[key]; ok {
+			query = rule.Apply(query, values[0])
+		}
 	}
 
 	query.Find(&movies)

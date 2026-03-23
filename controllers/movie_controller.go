@@ -41,6 +41,17 @@ func GetMovies(c *gin.Context) {
 		})
 	}
 
+	response = append(response, gin.H{
+		"pages": []gin.H{
+			{"rel": "next", "href": "/movies?page=" + strconv.Itoa(page+1) + "&limit=" + strconv.Itoa(limit)},
+			{"rel": "prev", "href": "/movies?page=" + strconv.Itoa(page-1) + "&limit=" + strconv.Itoa(limit)},
+		},
+	})
+
+	response = append(response, gin.H{
+		"count": len(movies),
+	})
+
 	c.JSON(http.StatusOK, response)
 }
 

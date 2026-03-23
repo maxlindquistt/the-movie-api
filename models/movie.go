@@ -11,4 +11,5 @@ type Movie struct {
 	VoteAverage      float64
 	VoteCount        int
 	OriginalLanguage string
+	IMDBID			string
 }

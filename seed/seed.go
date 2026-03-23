@@ -64,17 +64,19 @@ func seedMovies() {
 		}
 
 		movie := models.Movie{
-			ID:               rowIndex,
-			Title:            row[8],
-			Overview:         row[9],
-			ReleaseDate:      row[14],
-			Runtime:          parseFloat(row[16]),
-			Budget:           parseFloat(row[2]),
-			Revenue:          parseFloat(row[15]),
-			VoteAverage:      parseFloat(row[22]),
-			VoteCount:        parseInt(row[23]),
-			OriginalLanguage: row[7],
-			IMDBID:           row[6],
+			ID:                  rowIndex,
+			Title:               row[8],
+			Overview:            row[9],
+			ReleaseDate:         row[14],
+			Runtime:             parseFloat(row[16]),
+			Budget:              parseFloat(row[2]),
+			Revenue:             parseFloat(row[15]),
+			VoteAverage:         parseFloat(row[22]),
+			VoteCount:           parseInt(row[23]),
+			OriginalLanguage:    row[7],
+			IMDBID:              row[6],
+			ProductionCompanies: row[12],
+			Genres:              row[3],
 		}
 
 		movies = append(movies, movie)

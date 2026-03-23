@@ -12,4 +12,6 @@ type Movie struct {
 	VoteCount        int
 	OriginalLanguage string
 	IMDBID			string
+	ProductionCompanies string
+	Genres              string
 }

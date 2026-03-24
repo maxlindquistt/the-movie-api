@@ -117,7 +117,14 @@ func CreateMovie(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	config.DB.Create(&movie)
+
+	// Always let DB generate the primary key.
+	movie.ID = 0
+	if err := config.DB.Omit("ID").Create(&movie).Error; err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
 	c.JSON(http.StatusCreated, movie)
 }
 

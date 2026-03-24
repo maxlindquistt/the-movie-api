@@ -11,9 +11,12 @@ import (
 func main() {
 
 	config.ConnectDatabase()
-	if err := config.DB.AutoMigrate(&models.User{}); err != nil {
-		panic("failed to migrate users table")
+	if err := config.DB.AutoMigrate(&models.Movie{}, &models.Credit{}, &models.Rating{}, &models.User{}); err != nil {
+		panic("failed to migrate database")
 	}
+
+	// Keep sequence aligned when the database has been seeded with explicit IDs.
+	config.DB.Exec(`SELECT setval(pg_get_serial_sequence('movies', 'id'), COALESCE((SELECT MAX(id) FROM movies), 0) + 1, false)`)
 
 	r := gin.Default()
 	routes.SetupRouter(r)

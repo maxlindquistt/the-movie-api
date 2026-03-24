@@ -20,7 +20,7 @@ func main() {
 	config.ConnectDatabase()
 
 	// Auto-migrate tables
-	config.DB.AutoMigrate(&models.Movie{}, &models.Credit{}, &models.Rating{})
+	config.DB.AutoMigrate(&models.Movie{}, &models.Credit{}, &models.Rating{}, &models.User{})
 
 	// Seed all datasets
 	seedMovies()

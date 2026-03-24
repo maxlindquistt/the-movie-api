@@ -1,0 +1,39 @@
+stages:
+  - test
+
+postman_tests:
+  stage: test
+  image: golang:1.22
+
+  services:
+    - name: postgres:15
+      alias: postgres
+
+  variables:
+    POSTGRES_DB: testdb
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: postgres
+    DB_HOST: postgres
+    DB_PORT: 5432
+    DB_SSLMODE: disable
+
+  before_script:
+    # Install Node + Newman
+    - apt-get update && apt-get install -y nodejs npm
+    - npm install -g newman
+
+    # Install Go deps
+    - go mod download
+
+  script:
+    # Migrate and seed the database
+    - go run seed/seed.go
+
+    # Start API
+    - go run main.go &
+
+    # Wait for API to start
+    - sleep 5
+
+    # Run Postman tests
+    - newman run postman_collection.json -e local.postman_environment.json

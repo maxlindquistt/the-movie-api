@@ -1,7 +1,7 @@
 // @title Movie API
 // @version 1.0
 // @description This is my Movie API for the course 1DV027 at LNU.
-// @host https://cu2145.camp.lnu.se
+// @host cu2145.camp.lnu.se
 // @BasePath /
 
 package main

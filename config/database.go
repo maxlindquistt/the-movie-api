@@ -13,7 +13,7 @@ var DB *gorm.DB
 func ConnectDatabase() {
 	godotenv.Load()
 
-	dsn := os.Getenv("DB_CONNECTION_STRING")
+	dsn := os.Getenv("DB_CONNECTION_STRING") + "?sslmode=require"
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 

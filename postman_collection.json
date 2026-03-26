@@ -16,11 +16,10 @@
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "// SUCCESS: Register with valid credentials",
-                  "pm.test(\"[Register] Status is 200 or 201 on success\", function () {",
-                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+                  "pm.test(\"[Register] Status is 201 on success\", function () {",
+                  "    pm.response.to.have.status(201);",
                   "});",
                   "",
                   "pm.test(\"[Register] Response body is a JSON object\", function () {",
@@ -37,7 +36,27 @@
                   "    // This test is informational — passes if status is any expected code",
                   "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 400, 409]);",
                   "});"
-                ]
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "let randomInt = Math.floor(Math.random() * 1000000);\r",
+                  "let email = `user${randomInt}@example.com`;\r",
+                  "let password = `Password123!`;\r",
+                  "\r",
+                  "// Save to Postman environment variables\r",
+                  "pm.environment.set(\"reg_email\", email);\r",
+                  "pm.environment.set(\"reg_password\", password);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -54,7 +73,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"testuser@example.com\",\n  \"password\": \"password123\"\n}",
+              "raw": "{\n  \"email\": \"{{reg_email}}\",\n  \"password\": \"{{reg_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -103,6 +122,12 @@
                   "        pm.environment.set(\"authToken\", json.token);",
                   "        pm.expect(pm.environment.get(\"authToken\")).to.equal(json.token);",
                   "    }",
+                  "});",
+                  "",
+                  "pm.test(\"[Login] TestUserEailIndex is incremented\", function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.environment.set(parseInt(pm.environment.get(\"TestUserEmailIndex\")) + 1)",
+                  "",
                   "});"
                 ],
                 "type": "text/javascript",
@@ -124,7 +149,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"testuser@example.com\",\n  \"password\": \"password123\"\n}",
+              "raw": "{\n  \"email\": \"{{reg_email}}\",\n  \"password\": \"{{reg_password}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"

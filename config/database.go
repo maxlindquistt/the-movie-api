@@ -1,6 +1,7 @@
 package config
 
 import (
+	"log"
 	"os"
 
 	"github.com/joho/godotenv"
@@ -13,7 +14,13 @@ var DB *gorm.DB
 func ConnectDatabase() {
 	godotenv.Load()
 
-	dsn := os.Getenv("DB_CONNECTION_STRING") + "?sslmode=require"
+	log.Println("DATABASE_CONNECTION_STRING:", os.Getenv("DATABASE_CONNECTION_STRING"))
+
+	dsn := os.Getenv("DATABASE_CONNECTION_STRING")
+
+	if dsn == "" {
+		log.Fatal("DATABASE_URL is not set")
+	}
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 

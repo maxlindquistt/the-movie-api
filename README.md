@@ -22,7 +22,7 @@ Choose a dataset (10000+ data points) that interests you — it should include a
 
 | | URL / File |
 |---|---|
-| **Production API** | *...* |
+| **Production API** | https://cu2145.camp.lnu.se/ |
 | **API Documentation** | *...* |
 | **GraphQL Playground** (GraphQL only) | *...* |
 | **Postman Collection** | `*.postman_collection.json` |

@@ -1,4 +1,4 @@
-package main
+package seed
 
 import (
 	"bufio"
@@ -15,7 +15,7 @@ import (
 	"gorm.io/gorm/clause"
 )
 
-func main() {
+func SeedDatabase() {
 	// Connect to database
 	config.ConnectDatabase()
 

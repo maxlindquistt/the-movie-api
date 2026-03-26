@@ -4,6 +4,7 @@ import (
 	"api-assignment/config"
 	"api-assignment/models"
 	"api-assignment/routes"
+	"api-assignment/seed"
 
 	"github.com/gin-gonic/gin"
 )
@@ -11,6 +12,7 @@ import (
 func main() {
 
 	config.ConnectDatabase()
+	seed.SeedDatabase()
 	if err := config.DB.AutoMigrate(&models.Movie{}, &models.Credit{}, &models.Rating{}, &models.User{}); err != nil {
 		panic("failed to migrate database")
 	}

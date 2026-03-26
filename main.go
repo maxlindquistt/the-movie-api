@@ -1,3 +1,9 @@
+// @title Movie API
+// @version 1.0
+// @description This is my Movie API for the course 1DV027 at LNU.
+// @host https://cu2145.camp.lnu.se
+// @BasePath /
+
 package main
 
 import (
@@ -9,6 +15,10 @@ import (
 	"os"
 
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+
+	_ "api-assignment/docs"
 )
 
 func main() {
@@ -23,7 +33,6 @@ func main() {
 	// Seed database
 	seed.SeedDatabase()
 
-
 	// Migrate database
 	if err := config.DB.AutoMigrate(&models.Movie{}, &models.Credit{}, &models.Rating{}, &models.User{}); err != nil {
 		log.Fatalf("failed to migrate database: %v", err)
@@ -36,6 +45,9 @@ func main() {
 
 	// Start Gin
 	r := gin.Default()
+
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
 	routes.SetupRouter(r)
 
 	log.Printf("Server starting on port %s...", port)

@@ -27,6 +27,30 @@ func RegisterUser(c *gin.Context) {
 	var input registerUserInput
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+
+		// RegisterUserInput represents the payload for user registration.
+		type RegisterUserInput struct {
+			Email    string `json:"email" example:"user@example.com"`
+			Password string `json:"password" example:"secret123"`
+		}
+
+		// LoginUserInput represents the payload for user login.
+		type LoginUserInput struct {
+			Email    string `json:"email" example:"user@example.com"`
+			Password string `json:"password" example:"secret123"`
+		}
+
+		// RegisterUser godoc
+		// @Summary Register a new user
+		// @Description Create a user account with email and password
+		// @Tags auth
+		// @Accept json
+		// @Produce json
+		// @Param payload body controllers.RegisterUserInput true "Registration payload"
+		// @Success 201 {object} map[string]interface{}
+		// @Failure 400 {object} map[string]interface{}
+		// @Failure 500 {object} map[string]interface{}
+		// @Router /users/register [post]
 		return
 	}
 
@@ -56,6 +80,18 @@ func LoginUser(c *gin.Context) {
 	var input loginUserInput
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		// LoginUser godoc
+		// @Summary Login a user
+		// @Description Authenticate a user and return a JWT token
+		// @Tags auth
+		// @Accept json
+		// @Produce json
+		// @Param payload body controllers.LoginUserInput true "Login payload"
+		// @Success 200 {object} map[string]interface{}
+		// @Failure 400 {object} map[string]interface{}
+		// @Failure 401 {object} map[string]interface{}
+		// @Failure 500 {object} map[string]interface{}
+		// @Router /users/login [post]
 		return
 	}
 

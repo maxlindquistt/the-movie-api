@@ -10,6 +10,17 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// GetRatings godoc
+// @Summary List ratings
+// @Description Get a paginated list of ratings with optional movieId/userId filters
+// @Tags ratings
+// @Produce json
+// @Param movieId query int false "Filter by movie ID"
+// @Param userId query int false "Filter by user ID"
+// @Param page query int false "Page number" default(1)
+// @Param limit query int false "Items per page" default(20)
+// @Success 200 {array} models.Rating
+// @Router /ratings [get]
 func GetRatings(c *gin.Context) {
 	var ratings []models.Rating
 	db := config.DB
@@ -31,6 +42,15 @@ func GetRatings(c *gin.Context) {
 	c.JSON(http.StatusOK, ratings)
 }
 
+// GetRatingByID godoc
+// @Summary Get rating by ID
+// @Description Get a single rating by ID
+// @Tags ratings
+// @Produce json
+// @Param id path int true "Rating ID"
+// @Success 200 {object} models.Rating
+// @Failure 404 {object} map[string]interface{}
+// @Router /ratings/{id} [get]
 func GetRatingByID(c *gin.Context) {
 	id := c.Param("id")
 	var rating models.Rating

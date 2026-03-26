@@ -12,6 +12,19 @@ import (
 	"gorm.io/gorm"
 )
 
+// GetMovies godoc
+// @Summary List movies
+// @Description Get a paginated list of movies with optional filters
+// @Tags movies
+// @Produce json
+// @Param page query int false "Page number" default(1)
+// @Param limit query int false "Items per page" default(20)
+// @Param title query string false "Filter by title"
+// @Param genre query string false "Filter by genre"
+// @Param language query string false "Filter by original language"
+// @Param release_year query string false "Filter by release year (YYYY)"
+// @Success 200 {array} map[string]interface{}
+// @Router /movies [get]
 func GetMovies(c *gin.Context) {
 	var movies []models.Movie
 	db := config.DB
@@ -94,6 +107,15 @@ func GetMovies(c *gin.Context) {
 	c.JSON(http.StatusOK, response)
 }
 
+// GetMovieByID godoc
+// @Summary Get movie by ID
+// @Description Get one movie and related links
+// @Tags movies
+// @Produce json
+// @Param id path int true "Movie ID"
+// @Success 200 {object} map[string]interface{}
+// @Failure 404 {object} map[string]interface{}
+// @Router /movies/{id} [get]
 func GetMovieByID(c *gin.Context) {
 	id := c.Param("id")
 	var movie models.Movie
@@ -111,6 +133,17 @@ func GetMovieByID(c *gin.Context) {
 	})
 }
 
+// CreateMovie godoc
+// @Summary Create movie
+// @Description Create a new movie record (requires JWT)
+// @Tags movies
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param payload body models.Movie true "Movie payload"
+// @Success 201 {object} models.Movie
+// @Failure 400 {object} map[string]interface{}
+// @Router /movies [post]
 func CreateMovie(c *gin.Context) {
 	var movie models.Movie
 	if err := c.ShouldBindJSON(&movie); err != nil {
@@ -128,6 +161,19 @@ func CreateMovie(c *gin.Context) {
 	c.JSON(http.StatusCreated, movie)
 }
 
+// UpdateMovie godoc
+// @Summary Update movie
+// @Description Update an existing movie by ID (requires JWT)
+// @Tags movies
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param id path int true "Movie ID"
+// @Param payload body models.Movie true "Movie payload"
+// @Success 200 {object} models.Movie
+// @Failure 400 {object} map[string]interface{}
+// @Failure 404 {object} map[string]interface{}
+// @Router /movies/{id} [put]
 func UpdateMovie(c *gin.Context) {
 	id := c.Param("id")
 	var movie models.Movie
@@ -143,6 +189,16 @@ func UpdateMovie(c *gin.Context) {
 	c.JSON(http.StatusOK, movie)
 }
 
+// DeleteMovie godoc
+// @Summary Delete movie
+// @Description Delete a movie by ID (requires JWT)
+// @Tags movies
+// @Produce json
+// @Security BearerAuth
+// @Param id path int true "Movie ID"
+// @Success 200 {object} map[string]interface{}
+// @Failure 400 {object} map[string]interface{}
+// @Router /movies/{id} [delete]
 func DeleteMovie(c *gin.Context) {
 	id := c.Param("id")
 	if err := config.DB.Delete(&models.Movie{}, id).Error; err != nil {

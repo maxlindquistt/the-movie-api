@@ -13,13 +13,7 @@ var DB *gorm.DB
 func ConnectDatabase() {
 	godotenv.Load()
 
-	dbPassword := os.Getenv("DB_PASSWORD")
-	dbHost := os.Getenv("DB_HOST")
-	dbPort := os.Getenv("DB_PORT")
-	dbUser := os.Getenv("DB_USER")
-	dbName := os.Getenv("DB_NAME")
-
-	dsn := "host=" + dbHost + " user=" + dbUser + " password=" + dbPassword + " dbname=" + dbName + " port=" + dbPort + " sslmode=disable"
+	dsn := os.Getenv("DB_CONNECTION_STRING")
 
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 

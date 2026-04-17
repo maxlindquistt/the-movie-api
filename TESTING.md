@@ -107,14 +107,14 @@ npm install -g newman
 Bash:
 
 ```bash
-export NODE_EXTRA_CA_CERTS=certs/local-issuer.crt
+export NODE_EXTRA_CA_CERTS=certs/LNU_FTK_Campus_Root_CA_2025.crt
 newman run postman_collection.json -e production.postman_environment.json
 ```
 
 PowerShell:
 
 ```powershell
-$env:NODE_EXTRA_CA_CERTS = "certs/local-issuer.crt"
+$env:NODE_EXTRA_CA_CERTS = "certs/LNU_FTK_Campus_Root_CA_2025.crt"
 newman run postman_collection.json -e production.postman_environment.json
 ```
 
